@@ -162,7 +162,7 @@ footer{border-top:1px solid var(--line);padding:22px 0 34px;font-size:.92rem;col
   </svg>
   <canvas id="fx" aria-hidden="true"></canvas>
   <svg id="arc" aria-hidden="true"></svg>
-  <div class="wrap top"><div class="bar2"><div class="brand">Heute</div><div id="mode" role="group" aria-label="When to go"><button id="nowBtn">Go now</button><button id="bestBtn">Best time</button></div></div>
+  <div class="wrap top"><div class="bar2"><div class="brand" style="display:flex;align-items:center">Heute<button type="button" class="abtn" popovertarget="aboutapp" aria-label="About Heute" title="About Heute"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5.500M12 7.600v.1"/></svg></button></div><div id="mode" role="group" aria-label="When to go"><button id="nowBtn">Go now</button><button id="bestBtn">Best time</button></div></div>
    <div id="loc"><button id="city0" aria-label="Change place"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s7-6.500 7-12a7 7 0 0 0-14 0c0 5.500 7 12 7 12z"/><circle cx="12" cy="9" r="2.500"/></svg><span id="cityName"></span></button><button id="near0"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="1.500"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/></svg><span>Use my location</span></button><p id="locmsg" role="status"></p></div><div id="say"><h1 id="h">Reading the sky</h1><p class="lead" id="lead" role="status"></p><p id="facts"></p><div id="acts"><button id="go" hidden>See where to go</button><button id="play" hidden>Play the day</button></div></div></div>
   <div id="tag" aria-hidden="true" hidden></div>
   <div id="orb" role="slider" tabindex="0" aria-label="Time of day" hidden></div>
@@ -519,5 +519,37 @@ $('city0').onclick=()=>{$('prefs').showModal();$('city').focus()};
 document.addEventListener('visibilitychange',()=>{if(document.hidden)return;if(Date.now()-loadedAt>1800000)loadSky();else if(hours.length)paint()});
 buildPanel();figure();document.fonts.ready.then(loadSky);
 </script>
+<!-- About page. Opens without any script, through the popover attribute. -->
+<style>
+.abtn{all:unset;pointer-events:auto;box-sizing:border-box;display:inline-grid;place-items:center;width:44px;height:44px;border-radius:50%;cursor:pointer;color:inherit;flex:none}.abtn svg{display:block}
+.alink{all:unset;box-sizing:border-box;display:inline-block;cursor:pointer;margin-left:12px;padding:10px 0;font:inherit;color:inherit;text-decoration:underline;text-underline-offset:3px}
+.abtn:focus-visible,.alink:focus-visible,#aboutapp button:focus-visible{outline:3px solid currentColor;outline-offset:2px}
+html:has(#aboutapp:popover-open){overflow:hidden}
+#aboutapp{--ab:var(--card);--ai:var(--ink);--am:var(--mute);--al:var(--line);--cov:linear-gradient(#74bbe6,#cfe9ee);--coi:#10283a;--num:#f5b83d;--nui:#16283a;--hf:Bricolage,system-ui,sans-serif;--hw:750;--hs:clamp(48px,14vw,74px);box-sizing:border-box;position:fixed;inset:0;margin:auto;width:min(640px,100%);max-width:none;height:100dvh;max-height:none;padding:0;border:0;overflow:auto;overscroll-behavior:contain;background:var(--ab);color:var(--ai);text-align:left;text-shadow:none;line-height:1.55;font-size:17px;z-index:99}
+#aboutapp::backdrop{background:#000a}
+#aboutapp *{box-sizing:border-box}
+#aboutapp .x{all:unset;border:1px solid var(--al);box-sizing:border-box;position:sticky;top:max(12px,env(safe-area-inset-top));z-index:2;float:right;margin:12px 14px -56px 0;width:44px;height:44px;border-radius:50%;background:var(--ab);color:var(--ai);display:grid;place-items:center;cursor:pointer;box-shadow:0 1px 6px #0003}
+#aboutapp .cover{background:var(--cov);color:var(--coi);padding:max(72px,calc(env(safe-area-inset-top) + 60px)) 24px 30px}
+#aboutapp .cover h2{margin:0;padding-right:20px;color:inherit;font-family:var(--hf);font-weight:var(--hw);font-size:var(--hs);line-height:1;letter-spacing:-.02em;text-align:left;text-wrap:balance}
+#aboutapp .cover p{margin:16px 0 0;max-width:34ch;color:inherit;font-size:20px;line-height:1.4;font-weight:500}
+#aboutapp .txt{padding:8px 24px 44px}
+#aboutapp h3{margin:28px 0 6px;color:inherit;font-family:var(--hf);font-weight:var(--hw);font-size:26px;line-height:1.15;letter-spacing:-.01em}
+#aboutapp .txt p{margin:0;max-width:60ch;color:inherit;font-size:17px;line-height:1.55}
+#aboutapp ol{list-style:none;margin:14px 0 0;padding:0;counter-reset:s}
+#aboutapp li{counter-increment:s;display:grid;grid-template-columns:36px 1fr;gap:0 14px;margin:0;padding:14px 0;border-top:1px solid var(--al);max-width:none}#aboutapp li:first-child{border-top:0}
+#aboutapp li::before{content:counter(s);grid-row:1/3;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:var(--num);color:var(--nui);font-weight:700;font-size:17px;line-height:1}
+#aboutapp li strong{font-weight:650;font-size:18px}#aboutapp li span{grid-column:2;color:var(--am);display:block}#aboutapp li b{color:var(--ai);font-weight:600}
+#aboutapp .txt .small{margin-top:10px;color:var(--am);font-size:16px}#aboutapp .small b{color:var(--ai)}#aboutapp .txt .sig{margin-top:30px;padding-top:18px;border-top:1px solid var(--al);color:var(--am)}#aboutapp .sig b{color:var(--ai)}
+@media(min-width:700px){#aboutapp{height:fit-content;max-height:88vh;border-radius:22px}}
+@media(prefers-reduced-motion:no-preference){#aboutapp:popover-open{animation:abin .28s cubic-bezier(.2,.8,.2,1)}@keyframes abin{from{opacity:0;transform:translateY(18px)}}}
+.brand .abtn{margin-left:2px}
+</style>
+<div id="aboutapp" popover role="dialog" aria-labelledby="aboutapp-t"><button type="button" class="x" popovertarget="aboutapp" popovertargetaction="hide" aria-label="Close" autofocus><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+<div class="cover"><h2 id="aboutapp-t">Heute</h2><p>The best time to go outside today, and good places to go. “Heute” is German for “today”.</p></div>
+<div class="txt"><h3>Why we built it</h3><p>You look out of the window, open a weather app, and still don’t know if now is a good moment for a walk. We built Heute to give a clear answer instead of a table of numbers.</p>
+<h3>The problem it solves</h3><p>A forecast tells you the weather. It doesn’t tell you when to go. Heute weighs the weather, air and pollen for what you want to do, then suggests a time and a place.</p>
+<h3>How to use it</h3><ol><li><strong>Set your place</strong><span>Choose a city or tap <b>Use my location</b>.</span></li><li><strong>Pick an activity</strong><span>Under <b>What are you up for?</b>, choose what you want to do and the day.</span></li><li><strong>Get your time</strong><span><b>Go now</b> tells you about this moment. <b>Best time</b> finds the best one.</span></li><li><strong>Choose a place</strong><span>See ideas under <b>Where to go</b>. Collect stamps as you get out more.</span></li></ol>
+<h3>Good to know</h3><p class="small">In <b>Preferences</b> you can say how long you have, how you feel the cold and which pollen to avoid. The suggestions are a rule of thumb, not health advice or a storm warning.</p>
+<p class="sig">Created by <b>Pranay Ninawe</b></p></div></div>
 </body>
 </html>
